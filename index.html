@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081b1b">
+<title>Estufa · Pomodoro</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><span aria-hidden="true">✳</span> Estufa</div>
+  <div class="toolbar"><button class="full settings-trigger" id="open-settings" type="button" aria-label="Configurações" title="Configurações">⚙</button><button class="full" id="fullscreen" type="button"><span aria-hidden="true">⛶</span> Foco absoluto</button></div>
+</header>
+<main>
+  <div class="focus-tools" id="focus-tools">
+    <div class="focus-row">
+      <label class="intent"><span aria-hidden="true">✎</span><input id="intention" aria-label="O que está te dando foco hoje?" placeholder="O que está te dando foco hoje?" maxlength="120"></label>
+      <button id="goals-trigger" class="goals-trigger" type="button" aria-expanded="false" aria-controls="goals-panel" aria-label="Metas da sessão, 0 de 0 concluídas">
+        <span aria-hidden="true">☷</span><span id="goals-count" aria-hidden="true">0/0</span>
+      </button>
+    </div>
+    <section id="goals-panel" class="goals-panel" aria-labelledby="goals-title" hidden>
+      <div class="goals-heading">
+        <h2 id="goals-title">Metas da sessão</h2>
+        <span id="goals-summary" class="goal-summary" role="status">0/0 concluídas</span>
+        <button id="close-goals" class="goal-icon" type="button" aria-label="Fechar metas">×</button>
+      </div>
+      <ul id="goal-list" class="goal-list"></ul>
+      <div class="goal-form">
+        <input id="goal-input" aria-label="Nova meta da sessão" placeholder="Adicione uma meta de estudo…" maxlength="140">
+        <button id="add-goal" class="goal-add" type="button" aria-label="Adicionar meta">+</button>
+      </div>
+    </section>
+  </div>
+  <figure>
+    <div class="plant-view" aria-hidden="true">
+      <img class="plant-frame" alt="" width="480" height="480">
+      <img class="plant-frame" alt="" width="480" height="480">
+      <img class="plant-frame" alt="" width="480" height="480">
+    </div>
+    <figcaption id="plant-name">Costela-de-adão</figcaption>
+    <p id="stage-label">Broto</p>
+  </figure>
+</main>
+<footer>
+<button id="timer-visibility" class="timer-visibility" type="button" aria-expanded="true" aria-controls="timer-panel">Esconder timer</button>
+<section class="console" id="timer-panel" aria-label="Timer Pomodoro">
+  <div class="modes" role="group" aria-label="Tipo de sessão">
+    <button data-mode="focus" aria-pressed="true">Foco</button>
+    <button data-mode="short" aria-pressed="false">Pausa curta</button>
+    <button data-mode="long" aria-pressed="false">Pausa longa</button>
+  </div>
+  <div class="controls">
+    <div id="clock" role="timer">25:00</div>
+    <div class="actions"><button id="toggle">Iniciar</button><button id="reset" aria-label="Reiniciar timer" title="Reiniciar timer">↺</button></div>
+  </div>
+  <progress id="progress" value="0" max="1" aria-label="Progresso da sessão"></progress>
+</section>
+<p id="status" role="status"></p>
+</footer>
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="settings-content">
+    <div class="dialog-heading">
+      <h2 id="settings-title">Configurações</h2>
+      <button class="full" id="close-settings" type="button">Fechar</button>
+    </div>
+    <label>Fundo
+      <select id="background">
+        <option value="jade">Jade</option>
+        <option value="dawn">Terracota</option>
+        <option value="mist">Névoa azul</option>
+      </select>
+    </label>
+    <label>Planta
+      <select id="plant">
+        <option value="monstera">Costela-de-adão</option>
+        <option value="sansevieria">Espada-de-são-jorge</option>
+      </select>
+    </label>
+  </div>
+</dialog>
+</div>
+<script src="./script.js"></script>
+</body>
+</html>
