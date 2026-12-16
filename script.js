@@ -9,10 +9,10 @@ let mode = 'focus';
 let left = duration[mode] * 1000;
 let deadline = 0;
 let growthStage = 0;
+let statusKey = "";
 
 const plants = {
   "monstera": {
-    "name": "Costela-de-adão",
     "stages": [
       "assets/plantas/monstera/broto.webp",
       "assets/plantas/monstera/jovem.webp",
@@ -20,7 +20,6 @@ const plants = {
     ]
   },
   "sansevieria": {
-    "name": "Espada-de-são-jorge",
     "stages": [
       "assets/plantas/sansevieria/broto.webp",
       "assets/plantas/sansevieria/jovem.webp",
@@ -28,7 +27,7 @@ const plants = {
     ]
   }
 };
-const stages = ['Broto', 'Planta jovem', 'Planta adulta'];
+const stages = ['sprout', 'young', 'mature'];
 const frames = [...document.querySelectorAll('.plant-frame')];
 const plantSelect = byId('plant');
 const backgroundSelect = byId('background');
@@ -44,9 +43,106 @@ function savePreference(key, value) {
   try { localStorage.setItem(key, value); } catch {}
 }
 
+const translations = {
+  "pt-BR": {
+    "fullscreen": "Foco absoluto",
+    "goals": "Metas da sessão",
+    "settings": "Configurações",
+    "close": "Fechar",
+    "background": "Fundo",
+    "plant": "Planta",
+    "focus": "Foco",
+    "short": "Pausa curta",
+    "long": "Pausa longa",
+    "jade": "Jade",
+    "dawn": "Terracota",
+    "mist": "Névoa azul",
+    "monstera": "Costela-de-adão",
+    "sansevieria": "Espada-de-são-jorge",
+    "intention": "O que está te dando foco hoje?",
+    "closeGoals": "Fechar metas",
+    "newGoal": "Nova meta da sessão",
+    "goalPlaceholder": "Adicione uma meta de estudo…",
+    "addGoal": "Adicionar meta",
+    "timer": "Timer Pomodoro",
+    "sessionType": "Tipo de sessão",
+    "reset": "Reiniciar timer",
+    "progress": "Progresso da sessão",
+    "language": "Idioma",
+    "exitFullscreen": "Sair do foco absoluto",
+    "sprout": "Broto",
+    "young": "Planta jovem",
+    "mature": "Planta adulta",
+    "showTimer": "Mostrar timer",
+    "hideTimer": "Esconder timer",
+    "completed": "concluídas",
+    "of": "de",
+    "removeGoal": "Remover meta",
+    "pause": "Pausar",
+    "resume": "Retomar",
+    "start": "Iniciar",
+    "focusDone": "Sessão concluída. Hora de uma pausa.",
+    "breakDone": "Pausa concluída. Tudo pronto para voltar ao foco.",
+    "fullscreenError": "Para abrir em tela cheia, pressione F11 no Windows."
+  },
+  "en": {
+    "fullscreen": "Deep focus",
+    "goals": "Session goals",
+    "settings": "Settings",
+    "close": "Close",
+    "background": "Background",
+    "plant": "Plant",
+    "focus": "Focus",
+    "short": "Short break",
+    "long": "Long break",
+    "jade": "Jade",
+    "dawn": "Terracotta",
+    "mist": "Blue mist",
+    "monstera": "Monstera",
+    "sansevieria": "Snake plant",
+    "intention": "What are you focusing on today?",
+    "closeGoals": "Close goals",
+    "newGoal": "New session goal",
+    "goalPlaceholder": "Add a study goal…",
+    "addGoal": "Add goal",
+    "timer": "Pomodoro timer",
+    "sessionType": "Session type",
+    "reset": "Reset timer",
+    "progress": "Session progress",
+    "language": "Language",
+    "exitFullscreen": "Exit deep focus",
+    "sprout": "Sprout",
+    "young": "Young plant",
+    "mature": "Mature plant",
+    "showTimer": "Show timer",
+    "hideTimer": "Hide timer",
+    "completed": "completed",
+    "of": "of",
+    "removeGoal": "Remove goal",
+    "pause": "Pause",
+    "resume": "Resume",
+    "start": "Start",
+    "focusDone": "Focus session complete. Time for a break.",
+    "breakDone": "Break complete. Ready to focus again.",
+    "fullscreenError": "Press F11 on Windows to enter full screen."
+  }
+};
+const languageSelect = byId('language');
+let language = readPreference('estufa-language') === 'en' ? 'en' : 'pt-BR';
+const t = key => translations[language][key];
+
+function setStatus(key = '') {
+  statusKey = key;
+  status.textContent = key ? t(key) : '';
+}
+
+function updateFullscreenLabel() {
+  full.querySelector('[data-i18n]').textContent = t(document.fullscreenElement ? 'exitFullscreen' : 'fullscreen');
+}
+
 function applyPlant() {
   const plant = plants[plantSelect.value];
-  byId('plant-name').textContent = plant.name;
+  byId('plant-name').textContent = t(plantSelect.value);
   frames.forEach((frame, index) => { frame.src = plant.stages[index]; });
 }
 
@@ -58,7 +154,7 @@ function applyBackground() {
 
 function setGrowthStage(stage) {
   growthStage = stage;
-  byId('stage-label').textContent = stages[stage];
+  byId('stage-label').textContent = t(stages[stage]);
   frames.forEach((frame, index) => frame.toggleAttribute('data-visible', index === stage));
 }
 
@@ -87,7 +183,7 @@ function setTimerHidden(hidden, animate = false) {
   timerFade = undefined;
   timerHidden = hidden;
   timerVisibility.setAttribute('aria-expanded', String(!hidden));
-  timerVisibility.textContent = hidden ? 'Mostrar timer' : 'Esconder timer';
+  timerVisibility.textContent = t(hidden ? 'showTimer' : 'hideTimer');
   timerPanel.inert = hidden;
 
   if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches || !timerPanel.animate) {
@@ -135,8 +231,8 @@ function updateGoalCount() {
   const completed = goals.filter(goal => goal.done).length;
   const count = completed + '/' + goals.length;
   byId('goals-count').textContent = count;
-  byId('goals-summary').textContent = count + ' concluídas';
-  goalsTrigger.setAttribute('aria-label', 'Metas da sessão, ' + completed + ' de ' + goals.length + ' concluídas');
+  byId('goals-summary').textContent = count + ' ' + t('completed');
+  goalsTrigger.setAttribute('aria-label', `${t('goals')}, ${completed} ${t('of')} ${goals.length} ${t('completed')}`);
 }
 
 function saveGoals() {
@@ -162,7 +258,8 @@ function appendGoal(goal) {
   remove.type = 'button';
   remove.className = 'goal-icon';
   remove.textContent = '×';
-  remove.setAttribute('aria-label', 'Remover meta: ' + goal.text);
+  remove.dataset.goalText = goal.text;
+  remove.setAttribute('aria-label', t('removeGoal') + ': ' + goal.text);
   remove.addEventListener('click', () => {
     goals = goals.filter(entry => entry !== goal);
     item.remove();
@@ -226,7 +323,7 @@ function render() {
     const stage = left === 0 ? 2 : Number(progress >= 0.45);
     if (stage !== growthStage) setGrowthStage(stage);
   }
-  toggle.textContent = deadline ? 'Pausar' : left > 0 && left < duration[mode] * 1000 ? 'Retomar' : 'Iniciar';
+  toggle.textContent = t(deadline ? 'pause' : left > 0 && left < duration[mode] * 1000 ? 'resume' : 'start');
 }
 
 function tick() {
@@ -234,7 +331,7 @@ function tick() {
   left = Math.max(0, deadline - performance.now());
   if (left === 0) {
     deadline = 0;
-    status.textContent = mode === 'focus' ? 'Sessão concluída. Hora de uma pausa.' : 'Pausa concluída. Tudo pronto para voltar ao foco.';
+    setStatus(mode === 'focus' ? 'focusDone' : 'breakDone');
   }
   render();
 }
@@ -242,7 +339,7 @@ function tick() {
 function reset() {
   deadline = 0;
   left = duration[mode] * 1000;
-  status.textContent = '';
+  setStatus();
   render();
 }
 
@@ -252,7 +349,7 @@ toggle.addEventListener('click', () => {
     deadline = 0;
   } else {
     if (!left) reset();
-    status.textContent = '';
+    setStatus();
     deadline = performance.now() + left;
   }
   render();
@@ -274,11 +371,42 @@ full.addEventListener('click', async () => {
     if (document.fullscreenElement) await document.exitFullscreen();
     else await document.documentElement.requestFullscreen();
   } catch {
-    status.textContent = 'Para abrir em tela cheia, pressione F11 no Windows.';
+    setStatus('fullscreenError');
   }
 });
 document.addEventListener('fullscreenchange', () => {
   const active = Boolean(document.fullscreenElement);
   document.body.classList.toggle('absolute', active);
-  full.lastChild.textContent = active ? ' Sair do foco absoluto' : ' Foco absoluto';
+  updateFullscreenLabel();
 });
+
+
+function applyLanguage() {
+  document.documentElement.lang = language;
+  languageSelect.value = language;
+  for (const node of document.querySelectorAll('[data-i18n]')) {
+    node.textContent = t(node.dataset.i18n);
+  }
+  for (const attribute of ['aria-label', 'placeholder', 'title']) {
+    for (const node of document.querySelectorAll(`[data-i18n-${attribute}]`)) {
+      node.setAttribute(attribute, t(node.getAttribute(`data-i18n-${attribute}`)));
+    }
+  }
+  for (const button of goalList.querySelectorAll('[data-goal-text]')) {
+    button.setAttribute('aria-label', t('removeGoal') + ': ' + button.dataset.goalText);
+  }
+  byId('plant-name').textContent = t(plantSelect.value);
+  byId('stage-label').textContent = t(stages[growthStage]);
+  timerVisibility.textContent = t(timerHidden ? 'showTimer' : 'hideTimer');
+  updateGoalCount();
+  updateFullscreenLabel();
+  setStatus(statusKey);
+  render();
+}
+
+languageSelect.addEventListener('change', () => {
+  language = languageSelect.value;
+  savePreference('estufa-language', language);
+  applyLanguage();
+});
+applyLanguage();

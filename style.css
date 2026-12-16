@@ -42,7 +42,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--muted);outline-
 .shell{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;max-width:1600px;margin:auto;padding:24px clamp(16px,4vw,62px) 26px}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:17px;border-bottom:1px solid color-mix(in srgb,var(--muted) 20%,transparent)}
 .brand{display:flex;align-items:center;gap:11px;font:29px Georgia,serif;letter-spacing:.02em}
-.brand span{color:var(--muted);font:20px system-ui;border:1px solid var(--border);border-radius:50%;width:39px;height:39px;display:grid;place-items:center}
+.brand__logo{width:39px;height:39px;object-fit:contain;flex:none}
 .full{min-height:42px;background:transparent;border:1px solid var(--border);border-radius:8px;padding:8px 13px;font-size:14px;color:var(--muted)}
 main{display:grid;grid-template-rows:auto 1fr;justify-items:center;min-width:0;padding-top:22px}
 .intent{width:min(100%,490px);display:flex;align-items:center;border-bottom:1px solid var(--border-strong);color:var(--muted);gap:9px}
@@ -91,7 +91,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--ink) 79%,transparent)}
 dialog label{display:grid;gap:8px;margin-top:16px;color:var(--muted)}
 dialog select{color:var(--text);background:var(--surface-deep);border:1px solid var(--border-strong);border-radius:8px;padding:9px;font:inherit}
 dialog select:focus-visible{outline:2px solid var(--muted);outline-offset:3px}
-@media(max-width:460px){.toolbar{gap:5px}.toolbar .full{padding-inline:8px;font-size:13px}.brand{font-size:23px}.brand span{width:30px;height:30px}.plant-view{width:min(100%,43svh)}}
+@media(max-width:460px){.toolbar{gap:5px}.toolbar .full{padding-inline:8px;font-size:13px}.brand{font-size:23px}.brand__logo{width:30px;height:30px}.plant-view{width:min(100%,43svh)}}
 @media(prefers-reduced-motion:reduce){figure .plant-frame{transition:none}}
 
 .focus-tools{width:min(100%,570px);position:relative;z-index:1}

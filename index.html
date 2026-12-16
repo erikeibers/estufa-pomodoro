@@ -10,27 +10,27 @@
 <body>
 <div class="shell">
 <header>
-  <div class="brand"><span aria-hidden="true">✳</span> Estufa</div>
-  <div class="toolbar"><button class="full settings-trigger" id="open-settings" type="button" aria-label="Configurações" title="Configurações">⚙</button><button class="full" id="fullscreen" type="button"><span aria-hidden="true">⛶</span> Foco absoluto</button></div>
+  <div class="brand"><img class="brand__logo" src="./assets/logo.png" alt="" width="39" height="39"> Estufa</div>
+  <div class="toolbar"><button class="full settings-trigger" id="open-settings" type="button" aria-label="Configurações" data-i18n-aria-label="settings" title="Configurações" data-i18n-title="settings">⚙</button><button class="full" id="fullscreen" type="button"><span aria-hidden="true">⛶</span> <span data-i18n="fullscreen">Foco absoluto</span></button></div>
 </header>
 <main>
   <div class="focus-tools" id="focus-tools">
     <div class="focus-row">
-      <label class="intent"><span aria-hidden="true">✎</span><input id="intention" aria-label="O que está te dando foco hoje?" placeholder="O que está te dando foco hoje?" maxlength="120"></label>
+      <label class="intent"><span aria-hidden="true">✎</span><input id="intention" aria-label="O que está te dando foco hoje?" data-i18n-aria-label="intention" placeholder="O que está te dando foco hoje?" data-i18n-placeholder="intention" maxlength="120"></label>
       <button id="goals-trigger" class="goals-trigger" type="button" aria-expanded="false" aria-controls="goals-panel" aria-label="Metas da sessão, 0 de 0 concluídas">
         <span aria-hidden="true">☷</span><span id="goals-count" aria-hidden="true">0/0</span>
       </button>
     </div>
     <section id="goals-panel" class="goals-panel" aria-labelledby="goals-title" hidden>
       <div class="goals-heading">
-        <h2 id="goals-title">Metas da sessão</h2>
+        <h2 id="goals-title"><span data-i18n="goals">Metas da sessão</span></h2>
         <span id="goals-summary" class="goal-summary" role="status">0/0 concluídas</span>
-        <button id="close-goals" class="goal-icon" type="button" aria-label="Fechar metas">×</button>
+        <button id="close-goals" class="goal-icon" type="button" aria-label="Fechar metas" data-i18n-aria-label="closeGoals">×</button>
       </div>
       <ul id="goal-list" class="goal-list"></ul>
       <div class="goal-form">
-        <input id="goal-input" aria-label="Nova meta da sessão" placeholder="Adicione uma meta de estudo…" maxlength="140">
-        <button id="add-goal" class="goal-add" type="button" aria-label="Adicionar meta">+</button>
+        <input id="goal-input" aria-label="Nova meta da sessão" data-i18n-aria-label="newGoal" placeholder="Adicione uma meta de estudo…" data-i18n-placeholder="goalPlaceholder" maxlength="140">
+        <button id="add-goal" class="goal-add" type="button" aria-label="Adicionar meta" data-i18n-aria-label="addGoal">+</button>
       </div>
     </section>
   </div>
@@ -46,37 +46,43 @@
 </main>
 <footer>
 <button id="timer-visibility" class="timer-visibility" type="button" aria-expanded="true" aria-controls="timer-panel">Esconder timer</button>
-<section class="console" id="timer-panel" aria-label="Timer Pomodoro">
-  <div class="modes" role="group" aria-label="Tipo de sessão">
-    <button data-mode="focus" aria-pressed="true">Foco</button>
-    <button data-mode="short" aria-pressed="false">Pausa curta</button>
-    <button data-mode="long" aria-pressed="false">Pausa longa</button>
+<section class="console" id="timer-panel" aria-label="Timer Pomodoro" data-i18n-aria-label="timer">
+  <div class="modes" role="group" aria-label="Tipo de sessão" data-i18n-aria-label="sessionType">
+    <button data-mode="focus" data-i18n="focus" aria-pressed="true">Foco</button>
+    <button data-mode="short" data-i18n="short" aria-pressed="false">Pausa curta</button>
+    <button data-mode="long" data-i18n="long" aria-pressed="false">Pausa longa</button>
   </div>
   <div class="controls">
     <div id="clock" role="timer">25:00</div>
-    <div class="actions"><button id="toggle">Iniciar</button><button id="reset" aria-label="Reiniciar timer" title="Reiniciar timer">↺</button></div>
+    <div class="actions"><button id="toggle">Iniciar</button><button id="reset" aria-label="Reiniciar timer" data-i18n-aria-label="reset" title="Reiniciar timer" data-i18n-title="reset">↺</button></div>
   </div>
-  <progress id="progress" value="0" max="1" aria-label="Progresso da sessão"></progress>
+  <progress id="progress" value="0" max="1" aria-label="Progresso da sessão" data-i18n-aria-label="progress"></progress>
 </section>
 <p id="status" role="status"></p>
 </footer>
 <dialog id="settings" aria-labelledby="settings-title">
   <div class="settings-content">
     <div class="dialog-heading">
-      <h2 id="settings-title">Configurações</h2>
-      <button class="full" id="close-settings" type="button">Fechar</button>
+      <h2 id="settings-title"><span data-i18n="settings">Configurações</span></h2>
+      <button class="full" id="close-settings" type="button"><span data-i18n="close">Fechar</span></button>
     </div>
-    <label>Fundo
-      <select id="background">
-        <option value="jade">Jade</option>
-        <option value="dawn">Terracota</option>
-        <option value="mist">Névoa azul</option>
+    <label><span data-i18n="language">Idioma</span>
+      <select id="language">
+        <option value="pt-BR" lang="pt-BR">Português</option>
+        <option value="en" lang="en">English</option>
       </select>
     </label>
-    <label>Planta
+    <label><span data-i18n="background">Fundo</span>
+      <select id="background">
+        <option value="jade" data-i18n="jade">Jade</option>
+        <option value="dawn" data-i18n="dawn">Terracota</option>
+        <option value="mist" data-i18n="mist">Névoa azul</option>
+      </select>
+    </label>
+    <label><span data-i18n="plant">Planta</span>
       <select id="plant">
-        <option value="monstera">Costela-de-adão</option>
-        <option value="sansevieria">Espada-de-são-jorge</option>
+        <option value="monstera" data-i18n="monstera">Costela-de-adão</option>
+        <option value="sansevieria" data-i18n="sansevieria">Espada-de-são-jorge</option>
       </select>
     </label>
   </div>
